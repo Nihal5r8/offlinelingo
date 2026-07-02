@@ -1,0 +1,23 @@
+# Virtual Environment
+.venv/
+
+# Python
+__pycache__/
+*.pyc
+
+# IDE
+.idea/
+.vscode/
+
+# Outputs
+outputs/
+
+# Model Files
+models/
+
+# HuggingFace Cache
+.cache/
+
+# OS
+.DS_Store
+Thumbs.db
