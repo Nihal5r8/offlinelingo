@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { pageTransition, easeOutExpo } from "@/utils";
+import { pageTransition, easeSmooth } from "@/utils";
 
 /**
  * Landing page — the first impression of OfflineLingo.
@@ -14,7 +14,7 @@ export default function HomePage() {
       initial="initial"
       animate="animate"
       exit="exit"
-      transition={easeOutExpo}
+      transition={easeSmooth}
       className="flex flex-1 flex-col"
     >
       <div className="flex flex-1 items-center justify-center">

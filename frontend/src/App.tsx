@@ -1,6 +1,8 @@
 import { RouterProvider } from "react-router-dom";
 import { QueryProvider } from "@/providers";
 import { router } from "@/router";
+import { TooltipProvider } from "@/components/ui/tooltip";
+import { Toaster } from "@/components/ui/sonner";
 
 /**
  * Root application component.
@@ -11,7 +13,10 @@ import { router } from "@/router";
 export default function App() {
   return (
     <QueryProvider>
-      <RouterProvider router={router} />
+      <TooltipProvider delayDuration={300}>
+        <RouterProvider router={router} />
+        <Toaster theme="dark" position="bottom-right" />
+      </TooltipProvider>
     </QueryProvider>
   );
 }

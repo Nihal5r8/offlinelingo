@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
-import { pageTransition, easeOutExpo, ROUTES } from "@/utils";
+import { pageTransition, easeSmooth, ROUTES } from "@/utils";
 
 /**
  * 404 — Not Found page.
@@ -12,7 +12,7 @@ export default function NotFoundPage() {
       initial="initial"
       animate="animate"
       exit="exit"
-      transition={easeOutExpo}
+      transition={easeSmooth}
       className="flex flex-1 items-center justify-center"
     >
       <div className="text-center">

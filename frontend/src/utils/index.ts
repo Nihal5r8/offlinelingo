@@ -1,12 +1,19 @@
 export {
-  easeOutExpo,
+  easeSmooth,
   easeFast,
+  springBouncy,
   springGentle,
   pageTransition,
   fadeIn,
+  slideUp,
+  scaleIn,
+  modalAnimation,
+  dropdownAnimation,
   staggerContainer,
   staggerItem,
-  scaleIn,
+  buttonPress,
+  cardHover,
+  loadingPulse,
 } from "./animations";
 
 export {
