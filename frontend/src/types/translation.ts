@@ -5,9 +5,11 @@
 export interface TranslationResult {
   detected_language: string;
   confidence: number;
-  original_text: string;
+  recognized_text: string;
   translated_text: string;
-  audio_path: string;
+  generated_audio_path: string;
+  processing_time: number;
+  stage_timings: Record<string, number>;
 }
 
 /**

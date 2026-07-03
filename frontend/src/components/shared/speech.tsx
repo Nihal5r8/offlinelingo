@@ -82,16 +82,28 @@ export const WaveformPlaceholder = ({ className, isAnimating = false }: { classN
   )
 }
 
-/* ── Audio Player Placeholder ──────────────────────────────── */
+/* ── Audio Player ──────────────────────────────── */
 
-export const AudioPlayerPlaceholder = ({ className }: { className?: string }) => {
-  const [isPlaying, setIsPlaying] = React.useState(false)
+export const AudioPlayer = ({ audioUrl, className }: { audioUrl?: string; className?: string }) => {
+  const [isPlaying, setIsPlaying] = React.useState(false);
+  const audioRef = React.useRef<HTMLAudioElement | null>(null);
+
+  const togglePlay = () => {
+    if (!audioRef.current || !audioUrl) return;
+    
+    if (isPlaying) {
+      audioRef.current.pause();
+    } else {
+      audioRef.current.play().catch(e => console.error("Audio play failed", e));
+    }
+  };
 
   return (
-    <div className={cn("flex items-center gap-4 rounded-[var(--radius-full)] premium-glass p-2 pr-6", className)}>
+    <div className={cn("flex items-center gap-4 rounded-[var(--radius-full)] premium-glass p-2 pr-6", className, !audioUrl && "opacity-50 pointer-events-none")}>
       <motion.button
-        onClick={() => setIsPlaying(!isPlaying)}
-        className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-bg-primary text-text-base hover:bg-bg-glass-hover focus-ring"
+        onClick={togglePlay}
+        disabled={!audioUrl}
+        className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-bg-primary text-text-base hover:bg-bg-glass-hover focus-ring disabled:opacity-50"
         {...buttonPress}
       >
         {isPlaying ? <Pause className="h-4 w-4 fill-current" /> : <Play className="h-4 w-4 ml-0.5 fill-current" />}
@@ -101,7 +113,16 @@ export const AudioPlayerPlaceholder = ({ className }: { className?: string }) =>
         <WaveformPlaceholder isAnimating={isPlaying} className="h-8" />
       </div>
       
-      <span className="text-caption text-text-muted font-mono">0:00</span>
+      {audioUrl && (
+        <audio 
+          ref={audioRef} 
+          src={audioUrl} 
+          onPlay={() => setIsPlaying(true)}
+          onPause={() => setIsPlaying(false)}
+          onEnded={() => setIsPlaying(false)}
+          className="hidden"
+        />
+      )}
     </div>
   )
 }
