@@ -1,32 +1,18 @@
-import { motion } from "framer-motion";
-import { pageTransition, easeSmooth } from "@/utils";
+import { PageContainer, PageHeader, TranslationWorkspace } from "@/components/shared";
 
 /**
- * Translation page — the core feature of OfflineLingo.
- *
- * Will contain: language selector pair, record button,
- * pipeline stage indicator, transcript display, and audio playback.
+ * Translate page.
+ * Contains the complete translation workspace.
  */
 export default function TranslatePage() {
   return (
-    <motion.div
-      variants={pageTransition}
-      initial="initial"
-      animate="animate"
-      exit="exit"
-      transition={easeSmooth}
-      className="flex flex-1 flex-col"
-    >
-      <div className="flex flex-1 items-center justify-center">
-        <div className="text-center">
-          <h1 className="text-3xl font-semibold text-text-primary">
-            Translate
-          </h1>
-          <p className="mt-2 text-text-secondary">
-            Speech translation pipeline
-          </p>
-        </div>
-      </div>
-    </motion.div>
+    <PageContainer maxWidth="xl" className="pb-24">
+      <PageHeader 
+        title="Translate Workspace" 
+        description="Translate speech completely offline using our optimized AI models."
+        className="mt-6 mb-8"
+      />
+      <TranslationWorkspace />
+    </PageContainer>
   );
 }

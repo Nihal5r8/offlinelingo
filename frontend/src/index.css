@@ -28,13 +28,16 @@
   --text-card--line-height: 1.4;
   --text-card--letter-spacing: -0.005em;
 
-  --text-body: 0.9375rem; /* 15px - optimal for dense app UIs */
+  --text-body: 0.9375rem;
+  /* 15px - optimal for dense app UIs */
   --text-body--line-height: 1.5;
 
-  --text-small: 0.8125rem; /* 13px */
+  --text-small: 0.8125rem;
+  /* 13px */
   --text-small--line-height: 1.5;
 
-  --text-caption: 0.75rem; /* 12px */
+  --text-caption: 0.75rem;
+  /* 12px */
   --text-caption--line-height: 1.5;
   --text-caption--letter-spacing: 0.01em;
 
@@ -49,16 +52,21 @@
   --color-accent-hover: oklch(0.70 0.18 240);
   --color-accent-muted: oklch(0.65 0.2 240 / 0.15);
   /* Status Colors */
-  --color-status-success: oklch(0.65 0.15 150); /* Emerald Green */
+  --color-status-success: oklch(0.65 0.15 150);
+  /* Emerald Green */
   --color-status-success-muted: oklch(0.65 0.15 150 / 0.15);
-  --color-status-warning: oklch(0.75 0.16 80);  /* Amber */
+  --color-status-warning: oklch(0.75 0.16 80);
+  /* Amber */
   --color-status-warning-muted: oklch(0.75 0.16 80 / 0.15);
-  --color-status-error: oklch(0.60 0.18 25);    /* Soft Red */
+  --color-status-error: oklch(0.60 0.18 25);
+  /* Soft Red */
   --color-status-error-muted: oklch(0.60 0.18 25 / 0.15);
-  
+
   /* Text Colors */
-  --color-text-base: oklch(0.95 0.01 260);      /* Crisp White */
-  --color-text-muted: oklch(0.65 0.02 260);     /* Cool Gray */
+  --color-text-base: oklch(0.95 0.01 260);
+  /* Crisp White */
+  --color-text-muted: oklch(0.65 0.02 260);
+  /* Cool Gray */
   --color-text-subtle: oklch(0.45 0.02 260);
 
   /* Borders */
@@ -66,19 +74,30 @@
   --color-border-strong: oklch(0.35 0.01 260 / 0.8);
 
   /* ── Spacing System ──────────────────────────────────────── */
-  --spacing-xs: 0.25rem;  /* 4px */
-  --spacing-sm: 0.5rem;   /* 8px */
-  --spacing-md: 1rem;     /* 16px */
-  --spacing-lg: 1.5rem;   /* 24px */
-  --spacing-xl: 2rem;     /* 32px */
-  --spacing-2xl: 3rem;    /* 48px */
-  --spacing-3xl: 4rem;    /* 64px */
+  --spacing-xs: 0.25rem;
+  /* 4px */
+  --spacing-sm: 0.5rem;
+  /* 8px */
+  --spacing-md: 1rem;
+  /* 16px */
+  --spacing-lg: 1.5rem;
+  /* 24px */
+  --spacing-xl: 2rem;
+  /* 32px */
+  --spacing-2xl: 3rem;
+  /* 48px */
+  --spacing-3xl: 4rem;
+  /* 64px */
 
   /* ── Border Radius ───────────────────────────────────────── */
-  --radius-small: 0.375rem; /* 6px */
-  --radius-medium: 0.75rem; /* 12px */
-  --radius-large: 1rem;     /* 16px */
-  --radius-xlarge: 1.5rem;  /* 24px */
+  --radius-small: 0.375rem;
+  /* 6px */
+  --radius-medium: 0.75rem;
+  /* 12px */
+  --radius-large: 1rem;
+  /* 16px */
+  --radius-xlarge: 1.5rem;
+  /* 24px */
   --radius-full: 9999px;
 
   /* ── Shadows ─────────────────────────────────────────────── */
@@ -135,24 +154,98 @@ html {
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
   background-color: var(--color-bg-primary);
+  color-scheme: dark;
 }
+
 
 body {
   font-family: var(--font-sans);
   background-color: var(--color-bg-primary);
   color: var(--color-text-base);
   overflow-x: hidden;
+  transition: background-color var(--duration-normal) ease;
+}
+
+/* ── Disable Animations ───────────────────────────────────── */
+.disable-animations *,
+.disable-animations *::before,
+.disable-animations *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+.disable-animations .premium-glass:hover,
+.disable-animations .hover\:bg-accent-hover:hover {
+  background: inherit !important;
+  color: inherit !important;
+  transform: none !important;
 }
 
 /* Typography Utilities classes mapping to tokens */
-.text-display { font-size: var(--text-display); line-height: var(--text-display--line-height); letter-spacing: var(--text-display--letter-spacing); font-weight: 700; }
-.text-page { font-size: var(--text-page); line-height: var(--text-page--line-height); letter-spacing: var(--text-page--letter-spacing); font-weight: 600; }
-.text-section { font-size: var(--text-section); line-height: var(--text-section--line-height); letter-spacing: var(--text-section--letter-spacing); font-weight: 600; }
-.text-card-title { font-size: var(--text-card); line-height: var(--text-card--line-height); letter-spacing: var(--text-card--letter-spacing); font-weight: 500; }
-.text-body { font-size: var(--text-body); line-height: var(--text-body--line-height); font-weight: 400; }
-.text-small { font-size: var(--text-small); line-height: var(--text-small--line-height); font-weight: 400; }
-.text-caption { font-size: var(--text-caption); line-height: var(--text-caption--line-height); letter-spacing: var(--text-caption--letter-spacing); font-weight: 500; }
-.text-mono { font-family: var(--font-mono); font-size: var(--text-small); }
+.text-display {
+  font-size: var(--text-display);
+  line-height: var(--text-display--line-height);
+  letter-spacing: var(--text-display--letter-spacing);
+  font-weight: 700;
+}
+
+.text-page {
+  font-size: var(--text-page);
+  line-height: var(--text-page--line-height);
+  letter-spacing: var(--text-page--letter-spacing);
+  font-weight: 600;
+}
+
+.text-section {
+  font-size: var(--text-section);
+  line-height: var(--text-section--line-height);
+  letter-spacing: var(--text-section--letter-spacing);
+  font-weight: 600;
+}
+
+.text-card-title {
+  font-size: var(--text-card);
+  line-height: var(--text-card--line-height);
+  letter-spacing: var(--text-card--letter-spacing);
+  font-weight: 500;
+}
+
+.text-body {
+  font-size: var(--text-body);
+  line-height: var(--text-body--line-height);
+  font-weight: 400;
+}
+
+.text-small {
+  font-size: var(--text-small);
+  line-height: var(--text-small--line-height);
+  font-weight: 400;
+}
+
+.text-caption {
+  font-size: var(--text-caption);
+  line-height: var(--text-caption--line-height);
+  letter-spacing: var(--text-caption--letter-spacing);
+  font-weight: 500;
+}
+
+.text-mono {
+  font-family: var(--font-mono);
+  font-size: var(--text-small);
+}
+
+/* ── Gradient Text ─────────────────────────────────────────── */
+.text-gradient {
+  background: linear-gradient(135deg, var(--color-accent-base) 0%, oklch(0.60 0.22 280) 50%, var(--color-accent-base) 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+
 
 /* ── Premium Glass Utilities ───────────────────────────────── */
 .premium-glass {
@@ -166,6 +259,8 @@ body {
   background: var(--color-bg-glass-hover);
 }
 
+
+
 .premium-panel {
   background: linear-gradient(145deg, oklch(0.18 0.015 260 / 0.5) 0%, oklch(0.14 0.01 260 / 0.7) 100%);
   backdrop-filter: blur(24px);
@@ -173,21 +268,28 @@ body {
   box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.1), var(--shadow-medium);
 }
 
+
+
 /* ── Scrollbar ─────────────────────────────────────────────── */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
+
 ::-webkit-scrollbar-track {
   background: transparent;
 }
+
 ::-webkit-scrollbar-thumb {
   background: oklch(0.3 0.01 260);
   border-radius: var(--radius-full);
 }
+
 ::-webkit-scrollbar-thumb:hover {
   background: oklch(0.4 0.01 260);
 }
+
+
 
 ::selection {
   background-color: var(--color-accent-muted);
@@ -200,7 +302,7 @@ body {
   outline-offset: 2px;
   transition: outline-color var(--duration-fast) var(--ease-smooth);
 }
+
 .focus-ring:focus-visible {
   outline-color: var(--color-accent-base);
 }
-

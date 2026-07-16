@@ -58,3 +58,17 @@ def translate_audio(request: TranslationRequest):
         logger.error(f"Translation pipeline failed: {str(e)}")
         logger.debug(traceback.format_exc())
         raise HTTPException(status_code=500, detail="Internal pipeline error.")
+
+from fastapi.responses import FileResponse
+from src.config import AUDIO
+import os
+
+@router.get("/audio/{filename}")
+def get_audio(filename: str):
+    """
+    Serves generated audio files from the outputs directory.
+    """
+    file_path = AUDIO / filename
+    if not file_path.exists():
+        raise HTTPException(status_code=404, detail="Audio file not found.")
+    return FileResponse(file_path, media_type="audio/wav")

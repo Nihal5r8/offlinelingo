@@ -82,11 +82,32 @@ export const WaveformPlaceholder = ({ className, isAnimating = false }: { classN
   )
 }
 
+import { toast } from "sonner";
+
 /* ── Audio Player ──────────────────────────────── */
 
-export const AudioPlayer = ({ audioUrl, className }: { audioUrl?: string; className?: string }) => {
+export const AudioPlayer = ({ audioUrl, className, autoPlay = false }: { audioUrl?: string; className?: string; autoPlay?: boolean }) => {
   const [isPlaying, setIsPlaying] = React.useState(false);
   const audioRef = React.useRef<HTMLAudioElement | null>(null);
+
+  React.useEffect(() => {
+    if (!audioUrl || !audioRef.current) return;
+    // Explicitly call .load() so the browser fetches the new source.
+    // Without this, changing the query-string on the same filename may
+    // not trigger a re-fetch on all browsers.
+    audioRef.current.load();
+    setIsPlaying(false);
+
+    if (autoPlay) {
+      audioRef.current.play().catch(e => {
+        console.error("Audio auto-play failed", e);
+        toast.error("Auto-play blocked", {
+          description: "Browser policy may block auto-play. Click play to listen."
+        });
+        setIsPlaying(false);
+      });
+    }
+  }, [audioUrl, autoPlay]);
 
   const togglePlay = () => {
     if (!audioRef.current || !audioUrl) return;
@@ -94,7 +115,13 @@ export const AudioPlayer = ({ audioUrl, className }: { audioUrl?: string; classN
     if (isPlaying) {
       audioRef.current.pause();
     } else {
-      audioRef.current.play().catch(e => console.error("Audio play failed", e));
+      audioRef.current.play().catch(e => {
+        console.error("Audio play failed", e);
+        toast.error("Audio unavailable", {
+          description: "This audio file is no longer on the server."
+        });
+        setIsPlaying(false);
+      });
     }
   };
 
@@ -115,6 +142,7 @@ export const AudioPlayer = ({ audioUrl, className }: { audioUrl?: string; classN
       
       {audioUrl && (
         <audio 
+          key={audioUrl}
           ref={audioRef} 
           src={audioUrl} 
           onPlay={() => setIsPlaying(true)}
